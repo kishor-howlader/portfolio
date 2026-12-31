@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kishor — Structural BIM Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Noto+Sans:wght@400;600&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f3ec;
+    --paper:#fffdf8;
+    --ink:#14212e;
+    --navy:#0f1d2b;
+    --muted:#4a5663;
+    --rust:#b8461c;
+    --line:#1a2633;
+    --grid:rgba(20,33,46,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Noto Sans",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    background-image:
+      linear-gradient(var(--grid) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:40px 40px;
+    line-height:1.5;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+  /* Top meta bar */
+  .meta-bar{
+    background:var(--navy);color:#cfd6de;
+    font-family:"Archivo",sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  }
+  .meta-bar .wrap{display:flex;justify-content:space-between;padding-top:8px;padding-bottom:8px}
+
+  /* Header */
+  header{background:var(--bg);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:86px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{
+    width:40px;height:40px;background:var(--navy);color:#fff;
+    display:grid;place-items:center;font-family:"Archivo",sans-serif;font-weight:800;font-size:20px;
+  }
+  .brand-text strong{display:block;font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:.06em;font-size:14px}
+  .brand-text span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+  /* Round profile photo in header — fills the header height */
+  .round-photo{
+    width:86px;height:86px;border-radius:50%;overflow:hidden;
+    background:#e7e2d6;display:grid;place-items:center;
+  }
+  .round-photo img{width:100%;height:100%;object-fit:cover}
+  .round-photo .ph{font-size:10px;color:var(--muted);text-align:center;padding:4px}
+
+  nav{display:flex;align-items:stretch;height:86px}
+  nav a{
+    display:flex;align-items:center;padding:0 22px;
+    font-family:"Archivo",sans-serif;font-size:14px;font-weight:600;
+  }
+  nav a.active{background:var(--paper)}
+  nav a.cta{background:var(--rust);color:#fff;margin-left:14px;align-self:center;height:46px;padding:0 24px;border-radius:2px}
+
+  /* Section label */
+  .label{
+    font-family:"Archivo",sans-serif;font-size:11px;font-weight:600;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--rust);display:flex;align-items:center;gap:8px;
+  }
+  .label::before{content:"";width:6px;height:6px;background:var(--rust)}
+
+  /* Hero */
+  .hero{padding:64px 0 56px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:start}
+  .hero h1{
+    font-family:"Archivo",sans-serif;font-weight:800;font-size:72px;line-height:.98;
+    letter-spacing:-.02em;margin:22px 0 22px;
+  }
+  .hero .role{font-family:"Archivo",sans-serif;font-size:19px;font-weight:600;margin-bottom:14px}
+  .hero .value{color:var(--muted);max-width:460px;margin-bottom:30px}
+  .btns{display:flex;gap:18px;align-items:center;margin-bottom:36px}
+  .btn-primary{
+    background:var(--rust);color:#fff;padding:14px 24px;font-family:"Archivo",sans-serif;font-weight:600;
+    border-radius:2px;display:inline-block;
+  }
+  .btn-link{font-family:"Archivo",sans-serif;font-weight:600;border-bottom:1px solid var(--ink);padding-bottom:3px}
+
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--paper)}
+  .facts div{padding:14px 16px;border-right:1px solid var(--line);font-size:13px;color:var(--muted)}
+  .facts div:last-child{border-right:none}
+  .facts b{display:block;font-family:"Archivo",sans-serif;font-size:10px;letter-spacing:.14em;color:var(--ink);margin-bottom:6px}
+
+  /* Evidence frame (hero right) */
+  .frame{position:relative;border:1px solid var(--line);background:var(--paper)}
+  .frame-head{display:flex;justify-content:space-between;padding:12px 16px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--line);font-family:"Archivo",sans-serif}
+  .frame-body{
+    margin:16px;height:380px;border:1px solid var(--line);position:relative;overflow:hidden;
+    background-color:var(--paper);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:24px 24px;
+  }
+  .frame-body > img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--paper)}
+  .tag{position:absolute;top:10px;left:10px;z-index:2;background:var(--paper);border:1px solid var(--line);font-size:10px;padding:3px 8px;letter-spacing:.12em;font-family:"Archivo",sans-serif}
+  .tag.r{left:auto;right:10px}
+  .ph-box{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    background:var(--paper);border:1px solid var(--line);padding:12px 18px;font-size:13px;text-align:center;
+  }
+  .ph-box small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+  .frame-foot{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);font-size:12px}
+  .frame-foot div{padding:12px 16px;color:var(--muted)}
+  .frame-foot div+div{border-left:1px solid var(--line)}
+  .vtag{position:absolute;right:-18px;top:90px;background:var(--rust);color:#fff;font-size:10px;letter-spacing:.14em;writing-mode:vertical-rl;padding:10px 4px;font-family:"Archivo",sans-serif}
+
+  /* Workflow register (dark strip) */
+  .register{background:var(--navy);color:#e8edf2;padding:40px 0 44px}
+  .register-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;font-family:"Archivo",sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #33465a}
+  .step{padding:22px 18px 6px;border-right:1px solid #33465a}
+  .step:last-child{border-right:none}
+  .step .num{display:inline-block;background:var(--rust);color:#fff;font-family:"Archivo",sans-serif;font-size:11px;font-weight:700;padding:3px 7px;margin-bottom:14px}
+  .step h4{font-family:"Archivo",sans-serif;font-size:15px;margin-bottom:8px}
+  .step p{font-size:13px;color:#9fb0bf}
+
+  /* Section headings */
+  section{padding:72px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:34px;gap:30px}
+  .sec-head h2{font-family:"Noto Serif",serif;font-size:50px;font-weight:700;letter-spacing:-.01em;margin-top:12px}
+  .sec-head p{color:var(--muted);max-width:520px;margin-top:10px}
+  .all-link{font-family:"Archivo",sans-serif;font-weight:600;border-bottom:1px solid var(--ink);padding-bottom:3px;white-space:nowrap}
+
+  /* Projects */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{background:var(--paper);border:1px solid var(--line)}
+  .card .thumb{
+    height:260px;border-bottom:1px solid var(--line);position:relative;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:24px 24px;
+  }
+  .card .thumb{overflow:hidden}
+  .card .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .card .body{padding:22px 24px 26px}
+  .card .code{font-family:"Archivo",sans-serif;font-size:11px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+  .card h3{font-family:"Noto Serif",serif;font-size:26px;margin:10px 0 10px}
+  .card p{color:var(--muted);font-size:15px;margin-bottom:18px}
+  .card .read{font-family:"Archivo",sans-serif;font-weight:600;color:var(--rust);border-bottom:1px solid var(--rust);padding-bottom:3px;display:inline-block}
+
+  /* Evidence */
+  .evidence-wrap{display:grid;grid-template-columns:1.5fr 1fr;border:1px solid var(--line);background:var(--paper)}
+  .evidence-wrap .frame-body{height:440px;margin:20px}
+  .register-side{border-left:1px solid var(--line);display:flex;flex-direction:column}
+  .reg-row{padding:14px 20px;border-bottom:1px solid var(--line)}
+  .reg-row small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-family:"Archivo",sans-serif;margin-bottom:4px}
+  .reg-row span{font-size:15px}
+  .reg-row.grow{flex:1;border-bottom:none}
+  .reg-link{padding:18px 20px;font-family:"Archivo",sans-serif;font-weight:600;border-top:1px solid var(--line)}
+
+  /* About */
+  .about{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}
+  .about h2{font-family:"Noto Serif",serif;font-size:50px;font-weight:700;margin:12px 0 22px}
+  .about p{color:var(--muted);margin-bottom:16px;max-width:560px}
+  .about .skills{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;border-top:1px solid var(--line);padding-top:22px}
+  .about .skills div{font-size:14px;padding-left:14px;border-left:3px solid var(--rust)}
+  .about-photo{
+    border:1px solid var(--line);background:#e7e2d6;height:520px;position:relative;overflow:hidden;
+  }
+  .about-photo img{width:100%;height:100%;object-fit:cover}
+  .about-photo .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13px;text-align:center;padding:20px}
+  .about-caption{position:absolute;left:0;bottom:0;right:0;background:var(--navy);color:#fff;padding:14px 18px;font-family:"Archivo",sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+
+  /* Footer */
+  footer{background:var(--bg);padding:40px 0 60px}
+  footer .row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;gap:20px;flex-wrap:wrap}
+  footer .brand-text strong{font-size:16px}
+  footer .contacts{display:flex;gap:26px;font-family:"Archivo",sans-serif;font-size:14px;font-weight:600}
+  footer .contacts a:hover,.all-link:hover,.read:hover,nav a:hover{opacity:.7}
+  .contact-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-top:18px;font-size:14px;color:var(--ink)}
+  .contact-label{font-family:"Archivo",sans-serif;font-weight:600;color:var(--muted)}
+  .contact-line a{display:inline-flex;align-items:center;gap:8px;font-family:"Archivo",sans-serif;font-weight:600}
+  .contact-line a:hover{opacity:.7}
+  .contact-line i{font-style:normal;display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 4px;background:var(--navy);color:#fff;font-size:11px;font-weight:700;border-radius:2px}
+  .to-top{font-family:"Archivo",sans-serif;font-weight:600;border-bottom:1px solid var(--ink)}
+
+  @media (max-width:900px){
+    .hero-grid,.about-grid,.evidence-wrap{grid-template-columns:1fr}
+    .cards,.steps{grid-template-columns:1fr}
+    .step{border-right:none;border-bottom:1px solid #33465a}
+    .hero h1{font-size:52px}
+    .sec-head{flex-direction:column;align-items:flex-start}
+    nav a:not(.cta){display:none}
+    .sec-head h2,.about h2{font-size:40px}
+  }
+</style>
+</head>
+<body>
+
+<div class="meta-bar">
+  <div class="wrap">
+    <span>Structural BIM Portfolio / Drawing Set K—01 / Sheet 01</span>
+    <span>Concept B — Sample only / Not for construction</span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="brand-mark">K</div>
+      <div class="brand-text">
+        <strong>KISHOR</strong>
+        <span>Structural BIM</span>
+      </div>
+    </div>
+
+    <!-- Round profile photo (your picture) -->
+    <div class="round-photo">
+      <img src="images/round-photo.jpg" alt="Kishor" onerror="this.style.display='none';this.parentNode.insertAdjacentHTML('beforeend','<div class=ph>Round photo<br>here</div>')">
+    </div>
+
+    <nav>
+      <a href="#home" class="active">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home" style="padding-top:56px">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="label">Sheet 01 — Profile</div>
+      <h1>Structural<br>BIM Modeler</h1>
+      <p class="role">Civil Engineer | 7+ years construction experience</p>
+      <p class="value">Revit-based structural modelling of RCC buildings, from drawing verification to clash-ready model output.</p>
+      <div class="btns">
+        <a href="#projects" class="btn-primary">View Projects →</a>
+        <a href="CV-Kishor-Kumar-Howlader.pdf" download class="btn-link">Download CV ↓</a>
+      </div>
+      <div class="facts">
+        <div><b>EXPERIENCE</b>7+ years — construction sites</div>
+        <div><b>CORE TOOL</b>Revit · AutoCAD · Navisworks · MS Project · ETABS · STAAD.Pro</div>
+        <div><b>WORKFLOW</b>PDF → Revit 3D → Shop drawing → BBS → Quantity takeoff</div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <div class="vtag">BIM — MODEL</div>
+      <div class="frame-head"><span>Evidence Frame 01</span><span>Scale: NTS</span></div>
+      <div class="frame-body">
+        <span class="tag">MODEL VIEW</span>
+        <span class="tag r">SHEET P—01</span>
+        <img src="images/model-3d.jpg" alt="Revit 3D structural model" onerror="this.style.display='none';this.parentNode.insertAdjacentHTML('beforeend','<div class=ph-box>Revit 3D view<br><small>images/model-3d.jpg</small></div>')">
+      </div>
+      <div class="frame-foot">
+        <div><b style="font-family:Archivo;font-size:10px;letter-spacing:.14em;color:var(--ink)">PROJECT</b><br>[Project name]</div>
+        <div><b style="font-family:Archivo;font-size:10px;letter-spacing:.14em;color:var(--ink)">SYS</b><br>[Beam · Rebar]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKFLOW REGISTER -->
+<div class="register">
+  <div class="wrap">
+    <div class="register-head">
+      <span>Workflow Register</span>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="num">01</span><h4>PDF to Revit 3D model</h4><p>Structural drawings converted into a Revit 3D model.</p></div>
+      <div class="step"><span class="num">02</span><h4>Shop drawing</h4><p>Shop drawings produced from the Revit model.</p></div>
+      <div class="step"><span class="num">03</span><h4>BBS</h4><p>Bar Bending Schedule prepared from the reinforcement detail.</p></div>
+      <div class="step"><span class="num">04</span><h4>Quantity takeoff</h4><p>Concrete, steel and rebar quantities taken from the model.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="label">02 / Selected work</div>
+        <h2>Selected projects</h2>
+      </div>
+      <a href="#" class="all-link">All projects →</a>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <div class="thumb"><img src="images/p01-beam-rebar.jpg" alt="P-01 Salaamun Revit 3D view" onerror="this.style.display='none'"></div>
+        <div class="body">
+          <div class="code">P—01</div>
+          <h3>Salaamun</h3>
+          <p>G+9 story residential project</p>
+          <a href="#" class="read">Read case study →</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb"><img src="images/p02-footing.jpg" alt="P-02 Splendora rebar detail" onerror="this.style.display='none'"></div>
+        <div class="body">
+          <div class="code">P—02</div>
+          <h3>Splendora</h3>
+          <p>G+9 story residential building</p>
+          <a href="#" class="read">Read case study →</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb"><img src="images/p03-overview.jpg" alt="P-03 Spring Dale structural overview" onerror="this.style.display='none'"></div>
+        <div class="body">
+          <div class="code">P—03</div>
+          <h3>Spring Dale</h3>
+          <p>G+7 story residential building</p>
+          <a href="#" class="read">Read case study →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- EVIDENCE REGISTER -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="label">03 / Evidence register</div>
+        <h2>Selected evidence</h2>
+      </div>
+      <a href="#" class="all-link">Full register →</a>
+    </div>
+
+    <div class="evidence-wrap">
+      <div>
+        <div class="frame-body">
+          <span class="tag">MODEL VIEW</span>
+          <span class="tag r">SHEET P—01</span>
+          <img src="images/p01-beam-rebar.jpg" alt="P-01 Salaamun Revit view" onerror="this.style.display='none'">
+        </div>
+      </div>
+      <div class="register-side">
+        <div class="reg-row"><small>Register No.</small><span>P—01</span></div>
+        <div class="reg-row"><small>Project</small><span>Salaamun, G+9 story residential project</span></div>
+        <a href="#" class="reg-link">Open case study →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT ME -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="label">04 / About me</div>
+      <h2>About Kishor</h2>
+      <p>I am a civil engineer with 7+ years of construction experience on RCC residential buildings, including 9-storey projects and up to 10-storey structures with two basements.</p>
+      <p>I am now focused on structural BIM modelling in Revit, building on my site background: reading structural drawings, checking them against site conditions, and producing models and schedules that the site can use.</p>
+      <p>[Short personal statement — your goals, what you are looking for, to be supplied]</p>
+      <div class="skills">
+        <div>Structural drawing interpretation</div>
+        <div>Revit structural modelling</div>
+        <div>BOQ, BBS &amp; material estimation</div>
+        <div>Constructability review</div>
+      </div>
+    </div>
+
+    <div class="about-photo">
+      <img src="images/bro-photo.jpg" alt="Kishor" onerror="this.style.display='none'">
+      <div class="ph">Your large photo here<br><small>images/bro-photo.jpg</small></div>
+      <div class="about-caption">Kishor — Structural BIM Modeler</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="row">
+      <div class="brand">
+        <div class="brand-mark">K</div>
+        <div class="brand-text"><strong>KISHOR / STRUCTURAL BIM</strong></div>
+      </div>
+      <a href="#home" class="to-top">Back to top ↑</a>
+    </div>
+    <div class="contact-line">
+      <span class="contact-label">Contact:</span>
+      <a href="tel:+8801752292992"><i>C</i>+8801752292992</a>
+      <a href="https://wa.me/8801752292992" target="_blank" rel="noopener"><i>W</i>WhatsApp: +8801752292992</a>
+      <a href="https://www.facebook.com/engr.kishorkumar" target="_blank" rel="noopener"><i>f</i>Facebook</a>
+      <a href="https://www.linkedin.com/in/kishor-kumar-howlader" target="_blank" rel="noopener"><i>in</i>LinkedIn</a>
+      <a href="https://www.upwork.com/freelancers/~0176f332485d28ee0d" target="_blank" rel="noopener"><i>U</i>Upwork</a>
+      <a href="https://www.fiverr.com/sellers/kishor_kumar_h/" target="_blank" rel="noopener"><i>Fv</i>Fiverr</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
