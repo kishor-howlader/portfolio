@@ -253,7 +253,18 @@
     .about-photo{padding:0 12px 12px 0}
     .photo-frame{height:380px}
   }
+  /* Hero 3D model: কোনো border/box নেই, নিচে শুধু প্রকল্পের নাম ও 3D View */
+  .hero-model{position:relative}
+  .model-caption{
+    display:flex;justify-content:space-between;align-items:center;margin-top:8px;
+    font-family:"Archivo",sans-serif;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);
+  }
+  .model-caption span:last-child{color:var(--muted)}
+  @media (max-width:900px){
+    .hero-model model-viewer{height:340px !important}
+  }
 </style>
+<script type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 </head>
 <body>
 
@@ -299,16 +310,16 @@
       </div>
     </div>
 
-    <div class="frame">
-      <div class="vtag">BIM — MODEL</div>
-      <div class="frame-head"><span></span><span>Scale: NTS</span></div>
-      <div class="frame-body">
-        <span class="tag">MODEL VIEW</span>
-        <img src="images/model-3d.jpg" alt="Revit 3D structural model" onerror="this.style.display='none';this.parentNode.insertAdjacentHTML('beforeend','<div class=ph-box>Revit 3D view<br><small>images/model-3d.jpg</small></div>')">
-      </div>
-      <div class="frame-foot">
-        <div><b style="font-family:Archivo;font-size:10px;letter-spacing:.14em;color:var(--ink)">PROJECT</b><br>Splendora</div>
-        <div><b style="font-family:Archivo;font-size:10px;letter-spacing:.14em;color:var(--ink)">SYS</b><br>3D View</div>
+    <div class="hero-model">
+      <model-viewer src="models/frame.glb"
+        alt="Salaamun structural 3D model"
+        camera-controls auto-rotate shadow-intensity="1"
+        touch-action="pan-y"
+        style="width:100%; height:460px; background:transparent;">
+      </model-viewer>
+      <div class="model-caption">
+        <span>Splendora</span>
+        <span>3D View</span>
       </div>
     </div>
   </div>
